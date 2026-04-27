@@ -1,0 +1,370 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+
+\ifCLASSOPTIONcompsoc
+  \usepackage[nocompress]{cite}
+\else
+  \usepackage{cite}
+\fi
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{document}
+
+\onecolumn
+\thispagestyle{empty}
+
+\begin{center}
+    {\LARGE \textbf{Declaration of Originality}}\\[1cm]
+    {\Large Unit Name: Advanced Artificial Intelligence Research Topics COMP6011}\\[1cm]
+\end{center}
+
+\textbf{I/We declare that:}
+\begin{itemize}
+    \item The above information is complete and accurate.
+    \item The work I am/We are submitting is entirely my/our own, except where clearly indicated otherwise and correctly referenced.
+    \item I/We have taken (and will continue to take) all reasonable steps to ensure my/our work is not accessible to any other students who may gain unfair advantage from it.
+    \item I/We have not previously submitted this work for any other unit, whether at Curtin University or elsewhere, or for prior attempts at this unit, except where clearly indicated otherwise.
+\end{itemize}
+
+\textbf{I/We understand that:}
+\begin{itemize}
+    \item Plagiarism and collusion are dishonest and unfair to all other students.
+    \item Detection of plagiarism and collusion may be done manually or by using tools (such as Turnitin).
+    \item If I/We plagiarise or collude, I/We risk failing the unit with a grade of ANN (``Result Annulled due to Academic Misconduct''), which will remain permanently on my academic record. I/We also risk termination from my/our course and other penalties.
+    \item Even with correct referencing, my/our submission will only be marked according to what I/we have done myself/ourselves, specifically for this assessment. I/We cannot re-use the work of others, or my/our own previously submitted work, in order to fulfil the assessment requirements.
+    \item It is my/our responsibility to ensure that the submission is complete, correct, and not corrupted.
+\end{itemize}
+
+\textbf{I/We further declare that:}
+\begin{itemize}
+    \item I/We have disclosed the use of any Generative Artificial Intelligence (GenAI) tools in the preparation of this assignment.
+    \item Where GenAI tools were used, I/We have clearly stated:
+    \begin{itemize}
+        \item the name(s) of the tool(s) used (e.g., ChatGPT, Copilot), and
+        \item the extent and purpose of their use (e.g., brainstorming, language refinement, code assistance).
+    \end{itemize}
+    \item I/We confirm that all intellectual content, critical analysis, technical decisions, and conclusions remain my/our own work.
+    \item I/We understand that undisclosed or inappropriate use of GenAI tools may constitute academic misconduct.
+\end{itemize}
+
+\textbf{GenAI disclosure for this submission:} ChatGPT was used for brainstorming, language refinement, drafting an initial prototype code skeleton, and assisting with LaTeX structuring. All literature selection, technical judgement, benchmarking interpretation, critical analysis, and final conclusions were reviewed and authored by the student.
+
+\textbf{Date:} {\today}
+
+\begin{table}[h]
+    \renewcommand{\arraystretch}{2}
+    \centering
+    \begin{tabularx}{\textwidth}{|X|X|X|X|}
+        \hline
+        \textbf{Surname} & \textbf{Given Names} & \textbf{Student ID} & \textbf{Signature} \\ \hline
+        \textbf{WANG}& \textbf{YIAN}& \textbf{23770917}& \\ \hline
+    \end{tabularx}
+\end{table}
+
+\clearpage
+\twocolumn
+
+\title{Real-Time Monocular Perception for Freight-Truck Driver Assistance: A Comparative Study and Prototype Implementation}
+
+\author{WANG YIAN,~\IEEEmembership{Master of Computing, 23770917}
+\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem Student Name is a Master of Computing (AI Major) student at Curtin University.\protect\\
+E-mail: student.name@student.curtin.edu.au}
+\thanks{Report prepared for COMP6011 Research Task 1.}}
+
+\markboth{COMP6011 Advanced AI Research Topics}{Student Name, 12345678}
+
+\IEEEtitleabstractindextext{%
+\begin{abstract}
+Freight-truck safety in Australia depends heavily on reliable perception under long-haul, real-world driving conditions. This report investigates the design of a monocular-camera perception module for an advanced driver-assistance system (ADAS) intended for interstate freight trucks. The problem is challenging because the module must detect, classify, and segment critical road entities in real time under resource constraints while remaining robust to night driving, glare, weather variation, partial occlusion, and domain shift between datasets and Australian roads.  An organized literature review is carried out in the classical vision pipelines, the contemporary one-stage detectors, semantic segmentation frameworks, and the multi-task perception networks. It is presented in the literature as a practical prototype architecture which consists of a lightweight object detector, a road-region segmenter, a classical lane estimator and a rule-based risk assessment module. The initial experiments have been introduced with a demonstration of a proof-of-concept Python code running on dash camera footage. The prototype has the ability to demonstrate qualitatively meaningful scene understanding, but has crippling latency and nighttime robustness constraints, with an average latency of about 2051.8 ms per frame and throughput of 0.49 FPS on the test machine. According to the report, the solution to the required truck-readiness approach should shift to shared backbone multi-task networks, truck-specific fine-tuning, quantisation, deployment-oriented optimisation, and explicit safety governance. The AI Ethics Principles are used in providing ethical analysis alongside the discussion of privacy, accountability, SDG alignment, and indicative carbon footprint, on the country of Australia. The result is a technically based implementation plan of a perception module which is appropriate as a research prototype and as a basis of additional benchmarking and deployment efforts.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Advanced driver assistance systems, freight trucks, monocular vision, semantic segmentation, object detection, lane detection, multi-task learning, responsible AI.
+\end{IEEEkeywords}}
+
+\maketitle
+\IEEEdisplaynontitleabstractindextext
+
+\IEEEraisesectionheading{\section{Introduction}\label{sec:introduction}}
+\IEEEPARstart{H}{eavy} vehicles are central to the Australian freight network, but the operational environment of interstate trucking is safety-critical and visually challenging. Long driving hours, variable weather, night operation, rural roads, glare, and interactions with mixed traffic create a setting in which improved environmental perception can materially reduce crash risk and improve situational awareness. In this assignment, the task is to investigate a monocular forward-facing perception module for a freight-truck ADAS that can detect, classify, and segment relevant entities such as lanes, traffic signs, barriers, pedestrians, cyclists, and other vehicles, while operating under real-time and resource-constrained conditions. The module is intended to support downstream components such as path planning, collision avoidance, and driver alerting.
+
+The perception problem is harder for freight trucks than for passenger cars in several ways. First, heavy vehicles require longer stopping distances and therefore earlier hazard anticipation. Second, camera placement, vibration, and field-of-view characteristics differ from passenger vehicles. Third, operating conditions often include low-texture highways, night scenes, and weather degradation, which can damage both detection confidence and segmentation quality. Fourth, monocular sensing provides no direct depth measurement, which complicates distance estimation and time-to-collision reasoning. Accordingly, a useful truck-perception module must balance accuracy, speed, calibration effort, explainability, and deployment cost.
+
+This report addresses five technical questions. Which computer vision approaches are most suitable for monocular truck perception? How do recent detection, segmentation, and multi-task methods compare on standard autonomous-driving benchmarks? Which design is most appropriate under practical deployment constraints? What implementation pathway is realistic for a prototype and for future production hardening? Finally, how should safety, privacy, accountability, and responsible AI principles shape the design and deployment of such a system?
+
+The report is organised as follows. Section~\ref{sec:litreview} reviews relevant literature on classical and deep-learning-based perception. Section~\ref{sec:benchmark} compares methods and presents preliminary prototype results. Section~\ref{sec:methodology} proposes the system architecture and implementation plan. Section~\ref{sec:ethics} analyses the work through the lens of responsible AI and Australian ethics principles. Section~\ref{sec:discussion} discusses sustainability, security, carbon footprint, limitations, and future work. Section~\ref{sec:conclusion} concludes the report.
+
+\section{Literature Review}\label{sec:litreview}
+
+\subsection{Problem Setting and Technical Challenges}
+A monocular truck-perception module must jointly solve object detection, road and lane understanding, and risk interpretation from a single RGB stream. This immediately creates several technical challenges.
+
+\textit{Scale variation and long-range detection:} freight trucks require anticipation of hazards at larger distances, yet small distant objects occupy few pixels and are easily affected by blur and compression artefacts. Vulnerable road users are particularly difficult to detect early.
+
+\textit{Night-time and adverse-weather robustness:} Australian freight transport operations are often characterized by dark rural or suburban scenes, rain, fog and headlight flare. Such disorders negatively affect semantic segmentation and lane estimation and contrast as well as sensor noise.
+
+\textit{Real-time constraints:} an ADAS perception stack has to be able to run at a limited latency. Practically, the issue of latency can be at least just as significant as the issue of raw frame rate due to delayed warnings being potentially life threatening. Optimal deployment choice is not necessarily the optimal academic accuracy. 
+
+\textit{Monocular ambiguity:} tereo or LiDAR-based systems directly measure depth whilst a single camera does not. Perspective, object size, optical flow, tracking or learned monocular depth have to be used to infer distance and motion. This brings about ambiguity which is to be dealt with.
+
+\textit{Domain shift:} models that are trained using typical datasets might not be cleanly predictive on Australian roads, including road markings, road furniture, lighting, lane geometry, camera optics or truck-mounted viewpoints. Of special concern is dataset adaptation and calibration.
+
+\subsection{Classical Vision Approaches}
+Road-scene perception in the deep learning era was based on hand-engineered pipelines prior to the emergence of deep learning. The combination of colour thresholding, edge detection, perspective transforms and Hough-based line fitting frequently occurred in lane detection. These methods will still be effective as interpretable baselines due to their light nature which can work in limited environments with visible lane markings. On the same note, the initial object detection methods used HOG, Haar features, deformable part models, or geometric priors to give the scene low level understanding at a moderate cost in computational power.
+
+Transparency and efficiency is the primary benefit of classical methods. They implement fast, may need little or no training data, and are even effective when the structure of the scene is very regular. Their drawbacks however are significant to freight-truck ADAS. They do not work well in the dark, dim lanes, shadows, rain, visual distractions, and curvy roads. They are also not suitable in delivering semantic richness that is needed to support downstream planning and alert systems. Thus, classical approaches can be considered as supporting or fallback or interpretable baselines, but not solutions.
+
+\subsection{Object Detection for Road Scenes}
+Deep one-stage detectors dominate practical real-time detection. The YOLO family has evolved from a simple grid-based detector into a strong real-time baseline with efficient feature pyramids and deployment-friendly variants \cite{redmon2016yolo, redmon2018yolov3, jocher2023ultralytics}. SSD introduced the idea of multi-scale default boxes for efficient detection \cite{liu2016ssd}. RetinaNet improved the treatment of foreground-background imbalance through focal loss \cite{lin2017focal}. More recently, transformer-based detectors such as DETR simplified the detection pipeline conceptually, though early versions were less attractive for low-latency embedded deployment \cite{carion2020detr}.
+
+One-stage detectors are also attractive in the case of truck ADAS since they provide a good trade-off between speed and accuracy, established tooling, and good image quantisation and export. However, the target hazard classes should be taken into consideration when selecting the detector. The priority of a truck-perception system must be to favor pedestrians, cyclists, motorcycles, stopped cars, and obstacles which are close to the lane, rather than minor upgrades on convenient, huge vehicles. Not only is the operational measure the mean average precision (mAP), but the reliability of the classes under safety-critical conditions is class-balanced.
+
+\subsection{Semantic Segmentation and Drivable-Area Understanding}
+Semantic segmentation supports drivable-area estimation, lane context, barrier understanding, and free-space reasoning. Fully convolutional networks established dense prediction as a practical deep-learning task \cite{long2015fcn}. Encoder--decoder architectures such as U-Net remain influential because of their ability to preserve spatial detail \cite{ronneberger2015unet}. PSPNet improved global scene reasoning via pyramid pooling \cite{zhao2017pspnet}. DeepLab variants introduced atrous convolution and strong context modelling, with DeepLabv3+ remaining a widely used baseline \cite{chen2018encoder}. In real-time driving applications, BiSeNet and DDRNet are notable for balancing speed and segmentation accuracy \cite{yu2018bisenet, hong2021ddrnet}.
+
+For freight-truck perception, drivable-area segmentation is often more useful than full fine-grained semantic parsing. A deployment-oriented system may therefore favour lightweight road-region segmentation or lane/drivable-area heads rather than expensive per-pixel categorisation across many classes. However, there is a trade-off: coarse drivable-area masks can over-segment illuminated background regions, road shoulders, or intersections at night, reducing reliability exactly when the ADAS should be most conservative.
+
+\subsection{Multi-Task Perception Networks}
+A growing body of work argues that road-scene tasks should be solved jointly. MultiNet proposed joint classification, detection, and segmentation for autonomous driving \cite{teichmann2018multinet}. HybridNets integrated detection, drivable-area segmentation, and lane detection in a single real-time architecture, explicitly targeting embedded deployment \cite{vu2022hybridnets}. YOLOP further demonstrated the appeal of a shared backbone with multiple task heads for detection and driving-area/lane understanding \cite{wu2022yolop}. Multi-task learning offers three major benefits: lower inference cost than running separate models, shared scene representation, and better engineering simplicity at deployment time.
+
+However, multi-task learning also introduces task interference. Detection and segmentation losses may compete, and small-object detection can suffer if the backbone is over-compressed. For freight trucks, the best architecture is therefore unlikely to be the most extreme lightweight option. A better design is a carefully chosen shared backbone with truck-specific task balancing and calibration against operational safety metrics.
+
+\subsection{Relevant Datasets and Benchmarking Practice}
+Cityscapes remains a strong benchmark for urban semantic segmentation with high-quality dense labels \cite{cordts2016cityscapes}. KITTI is historically important for detection, tracking, and road/lane understanding in autonomous driving \cite{geiger2013vision}. BDD100K offers broader scale and greater diversity, including varied weather, time-of-day conditions, and multiple dense prediction tasks \cite{yu2020bdd100k}. CULane is commonly used for lane detection benchmarking in more challenging traffic settings \cite{pan2018spatial}. Recent perception studies also make use of nuScenes or Waymo Open Dataset, although these are more strongly associated with multi-sensor autonomy stacks than purely monocular truck-ADAS research.
+
+A crucial lesson from the literature is that benchmark leadership does not automatically transfer to truck deployment. Cityscapes is predominantly urban and daylight-biased, KITTI is relatively small by modern standards, and public datasets often under-represent the exact night-time camera geometry or highway conditions faced by freight operators. Benchmarking should therefore combine public-dataset evidence with targeted in-domain testing.
+
+\subsection{Summary of Literature Findings}
+Three conclusions emerge from the literature. First, deep learning clearly outperforms classical pipelines in semantic richness and robustness, but deployment constraints still justify the use of classical support modules for explainability or fallback behaviour. Second, one-stage detection and lightweight segmentation remain the most practical choices for real-time monocular ADAS. Third, shared-backbone multi-task perception is the most promising medium-term direction for a freight-truck system, provided it is fine-tuned on truck-relevant data and evaluated with safety-oriented metrics rather than benchmark mAP alone.
+
+\section{Benchmarking Results}\label{sec:benchmark}
+
+\subsection{Benchmarking Criteria}
+The assignment requires comparison of high-performing perception methods and, where appropriate, the presentation of original benchmarking or experimental results. To satisfy this requirement, benchmarking in this report is structured around four criteria: (1) detection and segmentation quality reported in the literature, (2) real-time suitability, (3) engineering complexity, and (4) relevance to freight-truck deployment.
+
+Table~\ref{tab:method_compare} summarises representative methods selected from the literature. The comparison is intentionally pragmatic: the goal is not to identify a universal ``best'' model, but to identify a method family that can form the basis of a truck-ready perception module.
+
+\begin{table*}[!t]
+\centering
+\caption{Comparative summary of representative perception approaches for monocular truck ADAS.}
+\label{tab:method_compare}
+\begin{tabular}{p{2.2cm} p{2.6cm} p{2.7cm} p{2.8cm} p{5.2cm}}
+\toprule
+\textbf{Method family} & \textbf{Primary task} & \textbf{Strengths} & \textbf{Weaknesses} & \textbf{Suitability for freight-truck ADAS} \\
+\midrule
+Classical Hough/edge pipeline & Lane estimation & Lightweight, interpretable, no training required & Brittle under night scenes, glare, shadows, curved lanes, worn markings & Useful only as a baseline, fallback, or auxiliary explainable module \\
+SSD / RetinaNet & Object detection & Mature detector baselines; good multi-scale reasoning & Often weaker speed--accuracy trade-off than modern YOLO variants for deployment & Reasonable baseline but typically not first choice for embedded truck inference \\
+YOLO family & Object detection & Strong real-time performance, mature export/deployment support, good small-model variants & Can lose recall for small or rare hazards if over-compressed & Strong candidate for primary object detector in a prototype or deployed stack \\
+DeepLab / PSPNet / DDRNet / BiSeNet & Semantic segmentation / drivable area & Strong scene understanding; lightweight real-time variants available & Night-time failures and over-segmentation remain concerns; extra model increases latency & Suitable for drivable-area or road-region head, especially when carefully optimised \\
+YOLOP / HybridNets / MultiNet & Joint detection + lane + drivable area & Shared backbone reduces compute and integration burden; end-to-end task consistency & Task interference, more tuning complexity, less modular debugging & Most promising medium-term architecture for truck ADAS if fine-tuned on in-domain data \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Prototype Benchmark Setup}
+To complement the literature review, a small proof-of-concept prototype was implemented in Python. The prototype combines: (1) a lightweight YOLO detector for vehicles, pedestrians, cyclists, motorcycles, traffic lights, and stop signs; (2) a generic road-region segmenter based on DeepLabv3 with a MobileNetV3 backbone; (3) a classical Canny/Hough lane estimator; and (4) a rule-based risk-scoring module that increases warning levels when hazard classes appear in a central or near-braking zone.
+
+This prototype is deliberately modest. It is not trained end-to-end, does not use tracking, and does not estimate calibrated distance. Its purpose is to generate preliminary qualitative and performance evidence that can inform a more rigorous implementation plan.
+
+\subsection{Qualitative Results}
+Figures~\ref{fig:qual1}--\ref{fig:qual3} show representative outputs captured from the demo. Several behaviours are immediately visible.
+
+First, the detector successfully identifies cars and some traffic lights in low-light scenes. Second, the road-region segmentation overlay provides a coarse free-space prior, but it visibly overextends across large portions of the illuminated image, indicating that generic segmentation is not adequately calibrated for dark scenes and glare. Third, the classical lane estimator frequently returns only a single strong lane line, which is consistent with known limitations of Hough-based methods under night-time, low-contrast conditions. Fourth, the risk scorer does raise \textit{MEDIUM} and \textit{HIGH} alerts when a forward vehicle enters the central hazard zone, which is useful for demonstration, but the warning logic is heuristic rather than physically grounded.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/demo_medium_1.png}
+\caption{Prototype output in a night-time scene with three detected objects. The segmentation mask covers much of the frame, a single lane line is estimated, and the scene is classified as \textit{MEDIUM} risk.}
+\label{fig:qual1}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/demo_high_1.png}
+\caption{A forward vehicle enters the central/braking region, causing the rule-based system to produce a \textit{HIGH} risk alert. The example demonstrates alerting behaviour, but not calibrated time-to-collision estimation.}
+\label{fig:qual2}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/demo_medium_2.png}
+\caption{Intersection scene showing traffic-light detections and a central lead vehicle. The qualitative result suggests useful semantic awareness but also highlights substantial over-segmentation in the road mask.}
+\label{fig:qual3}
+\end{figure}
+
+\subsection{Observed Throughput and Latency}
+A simple benchmark script was run on 100 frames of the demonstration video. The terminal output is shown in Fig.~\ref{fig:benchshot}. The observed average latency was approximately 2051.8~ms per frame, corresponding to about 0.49~FPS, with minimum and maximum per-frame latencies of approximately 1001.5~ms and 7335.1~ms, respectively.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/benchmark_terminal.png}
+\caption{Observed benchmark output on the prototype implementation: 100 frames, average latency 2051.8~ms, and throughput 0.49~FPS.}
+\label{fig:benchshot}
+\end{figure}
+
+These numbers are far below any plausible real-time threshold for safety-critical ADAS. The result is not surprising: the prototype runs multiple independent perception components in Python without deployment optimisation, likely on a non-accelerated laptop environment. Nevertheless, the benchmark is useful because it clarifies where effort must be invested. The dominant bottlenecks are likely to be the separate segmentation forward pass, the lack of model fusion or batching strategy, and the absence of accelerated inference runtimes such as ONNX Runtime, TensorRT, CoreML, or half-precision GPU execution.
+
+\subsection{Interpretation of Benchmark Findings}
+The benchmarking exercise leads to three practical conclusions. First, a modular prototype is valuable for demonstrating task decomposition and qualitative scene understanding, but it is not sufficient for deployment. Second, latency must be treated as a first-class metric. For a freight truck, low average latency is not enough; the tail latency shown by the maximum value is also unacceptable because highly variable response time undermines reliable alerting. Third, a shared-backbone multi-task model is more attractive than the current modular design because it can remove redundant feature extraction and reduce inference overhead.
+
+Accordingly, the method selected in this report is not the exact prototype stack as-is. Instead, the selected direction is a \textit{multi-task monocular perception architecture} with detection, drivable-area segmentation, and lane understanding heads, using the current prototype only as an initial experimental baseline.
+
+\section{Methodology}\label{sec:methodology}
+
+\subsection{Selected Method and Rationale}
+Based on the literature and prototype benchmarking, the proposed production-oriented direction is a shared-backbone multi-task architecture. The recommended design combines three outputs from a common encoder: (1) object detection for dynamic hazards and relevant traffic objects, (2) drivable-area/road-region segmentation, and (3) lane-boundary or lane-presence estimation. This choice is justified by four factors.
+
+First, shared features reduce duplicate computation relative to running independent detector and segmenter models. Second, the architecture aligns naturally with the ADAS requirements stated in the task, which explicitly call for detection, classification, and segmentation. Third, multi-task perception better supports downstream fusion because all outputs originate from a common visual representation. Fourth, the approach offers a clear optimisation path toward edge deployment through pruning, quantisation, and hardware-specific export.
+
+In the short term, the current modular prototype can still be used for experimentation because it is easier to debug. In the medium term, however, it should be replaced by a network in the design space of YOLOP or HybridNets, or by a custom shared-backbone implementation tuned for the selected hardware.
+
+\subsection{Proposed System Architecture}
+The proposed freight-truck perception module contains the following stages:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Input acquisition:} forward monocular RGB video at 20--30~FPS, time-synchronised and calibrated.
+    \item \textbf{Preprocessing:} lens undistortion, resizing, colour normalisation, optional de-noising, and night-scene enhancement where appropriate.
+    \item \textbf{Shared visual backbone:} lightweight CNN or hybrid CNN-transformer backbone for feature extraction.
+    \item \textbf{Task heads:}
+    \begin{itemize}[leftmargin=*, itemsep=1pt]
+        \item detection head for vehicles, pedestrians, cyclists, motorcycles, traffic signs, and traffic lights;
+        \item drivable-area or road-region segmentation head;
+        \item lane detection / lane occupancy head.
+    \end{itemize}
+    \item \textbf{Temporal filtering and tracking:} simple tracking-by-detection, Kalman filtering, or motion smoothing to stabilise object trajectories and reduce false alarms.
+    \item \textbf{Risk estimation:} rule-based and/or learned risk scoring based on object class, image position, estimated range proxy, ego-lane relevance, and temporal consistency.
+    \item \textbf{Driver alert interface:} graded warnings, event logging, and confidence-aware suppression logic to avoid nuisance alerts.
+\end{enumerate}
+
+\subsection{Data Acquisition Strategy}
+A robust truck-perception module should not rely exclusively on public data. The data plan should combine three sources:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Public benchmarks:} Cityscapes for dense urban segmentation, KITTI for classical autonomous-driving baselines, BDD100K for more diverse time-of-day and weather conditions, and lane-specific datasets such as CULane.
+    \item \textbf{In-domain fleet data:} truck-mounted monocular video collected from Australian freight routes, ideally covering highways, suburban roads, depots, intersections, tunnels, wet weather, dawn/dusk, and night.
+    \item \textbf{Hard-negative mining set:} clips containing glare, faded markings, roadside clutter, work zones, animals, and false-positive triggers.
+\end{itemize}
+
+Annotation should prioritise the operationally relevant classes and conditions rather than maximum label breadth. A smaller, well-curated truck dataset is likely to produce more safety value than indiscriminately scaling annotation volume.
+
+\subsection{Preprocessing and Training Plan}
+The training plan should proceed in stages.
+
+\textbf{Stage 1: Baseline transfer learning.} Initialise from strong public pretrained weights and fine-tune separately on detection and segmentation tasks to establish robust baselines.
+
+\textbf{Stage 2: Multi-task consolidation.} Train a shared-backbone network on harmonised labels for detection, drivable area, and lane understanding. Use task-balanced loss weighting and monitor whether one task degrades others.
+
+\textbf{Stage 3: Domain adaptation.} Fine-tune on truck-mounted Australian data, with specific emphasis on night scenes and long-range hazards.
+
+\textbf{Stage 4: Deployment optimisation.} Apply structured pruning, quantisation-aware training or post-training quantisation, and hardware-specific export.
+
+Data augmentation should include colour jitter, motion blur, random exposure shifts, fog/rain simulation, gamma adjustment, and cutout or occlusion augmentation. Since night robustness is a major challenge, augmentations that simulate low-light noise and headlight bloom are particularly important.
+
+\subsection{Evaluation Metrics}
+A deployment-relevant evaluation plan should include both standard computer-vision metrics and operational safety metrics.
+
+For detection, use mAP, per-class precision/recall, and false negative rate for vulnerable road users. For segmentation, use mean intersection-over-union (mIoU) or drivable-area IoU. For lane understanding, use lane accuracy or F1 score depending on the chosen benchmark. For system-level assessment, use alert precision, missed-hazard rate, latency, tail latency, and stability of warnings over time.
+
+A key recommendation is to evaluate by \textit{condition slices}: day/night, wet/dry, urban/highway, intersection/open road, and heavy traffic/light traffic. This is more informative than reporting a single aggregate score.
+
+\subsection{Robustness, Safety, and Generalisation}
+Generalisation to real-world freight operation requires explicit handling of uncertainty. The following safeguards are recommended:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item confidence calibration and suppression of low-confidence warnings;
+    \item out-of-distribution detection for unusual weather or camera contamination;
+    \item temporal smoothing to reduce frame-to-frame flicker;
+    \item fallback behaviour when lane estimates are unreliable;
+    \item event logging for post-hoc incident analysis;
+    \item human factors testing to ensure alerts are understandable and not distracting.
+\end{itemize}
+
+\subsection{Prototype Implementation Used in This Report}
+The current proof-of-concept uses four components: a YOLO detector, a DeepLabv3-MobileNet road segmenter, a Canny/Hough lane estimator, and a rule-based risk module. This modular design was chosen because it allowed rapid experimentation and clear visual explanation. The benchmark results demonstrate that the design is not real-time, but they also validate the basic decomposition of the problem into object understanding, road understanding, lane context, and hazard scoring. In other words, the prototype is methodologically useful even though it is not yet deployment-ready.
+
+\section{AI Ethics}\label{sec:ethics}
+The Australian AI Ethics Principles focus on human, societal and environmental wellbeing, human-centred values, fairness, protection and security of privacy, and reliability and safety, transparency and explainability, contestability and accountability. An exceptional instance of the responsible AI is the freight-truck perception system since the outputs of such a system directly affect safety-critical driver support and can impact not only the driver but also other road users. According to the Australian Government, these principles have been termed as the guidelines in the design and implementation of AI that is safe, secure, reliable, and socially beneficial. \cite{ausethics}
+
+\subsection{Human, Societal, and Environmental Wellbeing}
+The main reason as to why this system should be adopted is because it is road safe. A well-designed truck-perception module is capable of minimizing the risk of accidents, increasing the time to respond to a hazard, and reducing property damage and supply chain breakage. But poorly calibrated warnings also have a deleterious effect on wellbeing by making drivers distracted or fostering over-trust. The design must therefore be designed to achieve net safety benefit instead of simply raising the number of alerts.
+
+\subsection{Human-Centred Values}
+The system should assist rather than replace the driver in this assignment context. Human-centred design suggests informative and not overwhelming timing of the warning, visualisations that are comprehendible, and clear acknowledgment that the final decision maker is markedly the driver. The interfaces must not contain false confidence indications, and must be tested by human factors research on real truck operators. 
+
+\subsection{Fairness}
+Demographic fairness in the classic sense of the word does not include fairness in road-scene perception. It encompasses fair performance among the vulnerable road users, road types, lighting conditions, and the geographic areas. A model that works well in daylight city data, but poorly in night-time bicycle riders or rural roadsides is unjust in a safety respect since danger is not evenly spread. Hard cases and under-represented conditions should be part of the data strategy instead of optimising average performance of the benchmarks.
+
+\subsection{Privacy Protection and Security}
+Fleet video can record faces, licence plates, private property and traces of location. Data minimisation, retention limits, secure storage, encryption of rest and in transit, role-based access control, and de-identification of model-development datasets can be used to mitigate privacy risk. When cloud processing is employed, the governance must outline who is allowed access to the footage, how long it is allowed, and what is the purpose of such access. 
+
+\subsection{Reliability and Safety}
+The essential ethical need of this system is reliability. Corner cases should be tested, the model calibrated in different circumstances and after it is implemented it should be monitored. False negative analysis, rather than average accuracy should be included in safety cases. Conservative design philosophy is acceptable: the uncertain outputs must gracefully degrade, and should not emit high-confidence warnings unless they are backed up by enough evidence.
+
+\subsection{Transparency and Explainability}
+Explainability is important in terms of debugging, driver confidence, regulatory inspection, and incident investigation. Modular prototype supports explainability fairly well since it is possible to see detections, masks, lanes overlay, and risk zones. An enhanced multi-task model in the future ought to maintain this merit by recording the per-head outputs and values of confidence instead of generating opaque warnings.
+
+\subsection{Contestability and Accountability}
+Fleet managers and drivers should be in a position to challenge the output of the system. This needs to record the events, model version tracing and near miss or contentious alert review procedures. Accountability also implies good governance on those who were authorizing deployment, test evidence needed and how upgrades are confirmed prior to fleet deployment. Responsible AI is thus not a model issue only, but it is a lifecycle governance issue.
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Sustainable Development Goals}
+This work most directly supports SDG~3 (Good Health and Well-Being) by seeking to reduce road trauma; SDG~9 (Industry, Innovation and Infrastructure) by improving transport intelligence and operational resilience; and SDG~11 (Sustainable Cities and Communities) through safer interaction between freight vehicles and urban road users. These goals form part of the broader UN Sustainable Development Goal framework for sustainable development. \cite{sdg17goals,agenda2030}
+
+\subsection{Indicative Carbon Footprint}
+The current prototype is a small-scale experiment, so its carbon footprint is modest compared with large foundation-model training. Even so, perception research still carries an environmental cost through GPU/CPU computation, repeated benchmarking, and data storage. The prototype benchmark indicates inefficient inference on the test machine; long runtimes imply wasted energy per processed frame. The most practical carbon-reduction strategies are the same ones needed for deployment performance: smaller models, fewer redundant forward passes, hardware acceleration, mixed precision, and selective retraining rather than repeated full-scale experimentation. For a fleet deployment, edge inference is likely to consume less network and cloud energy than streaming raw video to the cloud, but this advantage depends on the embedded hardware choice and retention policy.
+
+\subsection{Security and Privacy Management}
+A truck ADAS perception module should be designed around privacy by default. Raw video should be collected only when necessary for safety improvement, with strict retention limits and access logging. Training datasets should remove or blur directly identifying content where feasible. Security measures should include encryption, key rotation, signed model artefacts, tamper-resistant update pipelines, and separation between operational inference logs and personally identifying metadata. These controls reduce the risk that a safety system becomes an unnecessary surveillance system.
+
+\subsection{Scalability and Integration}
+From an engineering perspective, the proposed architecture is scalable if it is consolidated into a single deployable runtime. The current Python prototype is not scalable because it depends on multiple heavyweight libraries and independent models. A production system should export to an optimised inference engine, integrate with the vehicle CAN/ADAS middleware, and provide a robust software update process. Integration must also account for camera calibration drift, hardware failure modes, and monitoring of real-world performance after deployment.
+
+\subsection{Limitations}
+This work has several important limitations. First, the prototype was benchmarked on a limited demonstration video rather than on a representative, labelled truck dataset. Second, the qualitative examples are night scenes, which are valuable stress cases, but do not support broad claims about average performance. Third, the risk-scoring mechanism is heuristic and does not compute physically grounded distance or time-to-collision. Fourth, the segmentation model is generic rather than truck- or domain-specific. Fifth, no formal ablation study was conducted to isolate the exact contribution of each module. For these reasons, the prototype should be interpreted as preliminary evidence rather than as a validated ADAS solution.
+
+\subsection{Future Work}
+The highest-priority next steps are: (1) replace the modular pipeline with a shared-backbone multi-task network; (2) collect and fine-tune on Australian truck-mounted data; (3) add temporal tracking and monocular depth/range estimation; (4) benchmark across condition slices and public datasets; (5) optimise inference through quantisation and runtime export; and (6) develop a structured safety case with alert calibration, failure analysis, and responsible-AI governance documentation.
+
+\section{Conclusion}\label{sec:conclusion}
+This report investigated the design of a monocular perception module for a freight-truck ADAS. The review of the literature showed that while classical vision techniques remain useful as transparent baselines, modern deep one-stage detectors and lightweight segmentation models provide a stronger foundation for practical perception. The strongest long-term design choice is a shared-backbone multi-task architecture that jointly handles object detection, drivable-area understanding, and lane reasoning.
+
+A proof-of-concept prototype was implemented to ground the discussion in practical experimentation. The prototype produced qualitatively meaningful detections, road masks, lane overlays, and risk alerts on night-time dashcam footage, but its benchmark performance was far from real time, with approximately 2051.8~ms average latency and 0.49~FPS on the test setup. These results justify moving away from a modular Python prototype toward a deployment-oriented, optimised multi-task model.
+
+Overall, the report concludes that a feasible freight-truck perception module should combine task sharing, truck-specific adaptation, strong night-time robustness, and explicit responsible-AI governance. The present work therefore contributes a comparative analysis, a prototype baseline, and a concrete implementation pathway that can be extended into more rigorous benchmarking and eventual real-world validation.
+
+\appendices
+\section*{Appendix 1 -- Video Presentation}
+Echo360 link to be inserted by the student after recording the final presentation:
+\begin{center}
+    \url{https://echo360.net.au/media/3b3f9671-26b8-479d-a074-d110cb119a3f/public}
+\end{center}
+
+\section*{Appendix 2 -- Supplementary Materials}
+\begin{center}
+    \url{https://github.com/YIAN-WANG-W/TESK1}
+\end{center}
+
+\ifCLASSOPTIONcompsoc
+  \section*{Acknowledgments}
+  I acknowledge the teaching team for defining a practically motivated and ethically relevant research task.
+\else
+  \section*{Acknowledgment}
+\fi
+
+\ifCLASSOPTIONcaptionsoff
+  \newpage
+\fi
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
